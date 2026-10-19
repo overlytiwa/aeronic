@@ -29,13 +29,31 @@ Only the public Supabase URL and publishable key appear in `lib/waitlist-config.
 
 ## Development
 
-Install dependencies using the Sites dependency helper, or the project package manager. Run `pnpm dev` in a supported local environment, `pnpm build` for a production build, and `pnpm exec tsc --noEmit --incremental false` for TypeScript checks.
+Install dependencies using the Sites dependency helper, or the project package manager. For Sites hosting, run `pnpm dev` in a supported local environment and `pnpm build` for a production build. For standard Next.js and Vercel, run `pnpm dev:vercel`, `pnpm build:vercel`, and `pnpm start:vercel`. Run `pnpm exec tsc --noEmit --incremental false` for TypeScript checks.
 
 The source schema is in `supabase/schema.sql`. Its migration was applied to the hosted database as `create_aeronic_waitlist`. The Edge Function source and deployment configuration are under `supabase/`.
 
 For another deployment, update the public endpoint configuration and the Edge Function's allowed origins. The function performs its own publishable-key validation because modern publishable keys are not JWTs. Keep database service/secret credentials in the Edge Function environment. Do not expose them in React.
 
-## Hosting
+## Vercel deployment
+
+Production URL: `https://aeronic.overly.cc`.
+
+This repository supports two build targets. `pnpm build` is the original Sites/Vinext build and writes `dist/`. Vercel must run `npm run build:vercel`, which runs native Next.js and writes `.next/`, including `routes-manifest.json`.
+
+The checked-in `vercel.json` sets the Next.js framework preset, build command and output directory. Deploy the directory containing `package.json` and `vercel.json`. Keep the lockfile and use the detected pnpm installer. If the Vercel dashboard has old overrides, set these values:
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Next.js |
+| Build Command | `npm run build:vercel` |
+| Output Directory | `.next` |
+| Install Command | Default (pnpm from the lockfile) |
+| Node.js Version | 22.x or 24.x |
+
+Add `aeronic.overly.cc` under the existing Vercel project's Domains settings, then use the DNS values Vercel provides for that exact domain. The source sets the canonical and social-sharing URLs to this domain. The Supabase Edge Function allowlist includes this origin and the original Sites URL. Redeploy the function if setting it up in another Supabase project.
+
+## Sites hosting
 
 The Site identity is retained in `.openai/hosting.json`. This initial version uses owner-private access. Public sharing can be enabled separately when the owner requests it.
 

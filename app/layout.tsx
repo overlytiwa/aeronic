@@ -4,8 +4,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Aeronic | Small space. Big possibilities.",
   description: "Soil-based vertical growing towers for Nigerian homes and farms. Explore the Aeronic concept and join the waitlist. In development. Not available to buy yet.",
-  metadataBase: new URL("https://aeronic.mossyearth256.chatgpt.site"),
+  metadataBase: new URL("https://aeronic.overly.cc"),
+  alternates: { canonical: "https://aeronic.overly.cc" },
   openGraph: {
+    url: "https://aeronic.overly.cc",
     title: "Aeronic | Small space. Big possibilities.",
     description: "Soil-based vertical growing, with Nigerian homes and farms in mind. In development. Join the waitlist.",
     type: "website",

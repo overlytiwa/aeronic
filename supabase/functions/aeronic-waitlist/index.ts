@@ -1,4 +1,4 @@
-const ALLOWED_ORIGINS = new Set(["https://aeronic.mossyearth256.chatgpt.site", "http://localhost:5173", "http://localhost:4173", "http://terminal.local:4173"]);
+const ALLOWED_ORIGINS = new Set(["https://aeronic.overly.cc", "http://localhost:3000", "https://aeronic.mossyearth256.chatgpt.site", "http://localhost:5173", "http://localhost:4173", "http://terminal.local:4173"]);
 const PUBLISHABLE_KEY = "sb_publishable_4ksAZPQdA0yd_j4CrE6Wng_0iIuvlzl";
 const encoder = new TextEncoder();
 const hex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
