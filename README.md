@@ -51,6 +51,8 @@ The checked-in `vercel.json` sets the Next.js framework preset, build command an
 | Install Command | Default (pnpm from the lockfile) |
 | Node.js Version | 22.x or 24.x |
 
+Next.js uses `tsconfig.vercel.json` to type-check the application separately from the optional Sites/Vite build tooling. Keep both `tsconfig.json` and `tsconfig.vercel.json` in your repository. The Vercel build does not require the hidden `.openai/hosting.json` file. Standalone application type checks can use `pnpm exec tsc --noEmit --project tsconfig.vercel.json`.
+
 Add `aeronic.overly.cc` under the existing Vercel project's Domains settings, then use the DNS values Vercel provides for that exact domain. The source sets the canonical and social-sharing URLs to this domain. The Supabase Edge Function allowlist includes this origin and the original Sites URL. Redeploy the function if setting it up in another Supabase project.
 
 ## Sites hosting
